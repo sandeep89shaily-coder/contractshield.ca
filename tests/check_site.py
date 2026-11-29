@@ -44,7 +44,7 @@ def main():
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
-            for width in (320, 375, 390, 768, 1024, 1440):
+            for width in (320, 375, 390, 640, 768, 820, 1024, 1440):
                 page = browser.new_page(viewport={'width': width, 'height': 900}, device_scale_factor=1)
                 errors = []
                 page.on('pageerror', lambda e: errors.append(str(e)))
@@ -54,6 +54,17 @@ def main():
                 assert page.locator('h1').count() == 1
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Horizontal overflow at {width}px'
                 assert page.get_by_role('link', name='Review my contract').get_attribute('href') == '#access'
+                if width <= 820:
+                    toggle = page.get_by_role('button', name='Menu')
+                    toggle.click()
+                    assert toggle.get_attribute('aria-expanded') == 'true'
+                    assert page.locator('#mobile-menu').is_visible()
+                    page.keyboard.press('Escape')
+                    assert toggle.get_attribute('aria-expanded') == 'false'
+                    assert not page.locator('#mobile-menu').is_visible()
+                    toggle.click()
+                    page.locator('#mobile-menu a[href="#sample"]').click()
+                    assert not page.locator('#mobile-menu').is_visible()
                 for name in ('payment', 'liability', 'termination', 'scope'):
                     button = page.locator(f'button[data-panel="{name}"]')
                     button.click()
