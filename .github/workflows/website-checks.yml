@@ -1,7 +1,7 @@
 name: Website checks
 on:
   push:
-    branches: [editorial-launch-redesign]
+    branches: [main, editorial-launch-redesign]
   pull_request:
     branches: [main]
   workflow_dispatch:
