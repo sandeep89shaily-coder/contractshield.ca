@@ -53,7 +53,7 @@ def main():
                 page.evaluate('window.scrollTo(0,0)')
                 assert page.locator('h1').count() == 1
                 assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), f'Horizontal overflow at {width}px'
-                assert page.get_by_role('link', name='Review my contract').get_attribute('href') == '#access'
+                assert page.get_by_role('link', name='Review my contract').get_attribute('href') == 'https://app.contractshield.ca/'
                 if width <= 820:
                     toggle = page.get_by_role('button', name='Menu')
                     toggle.click()
